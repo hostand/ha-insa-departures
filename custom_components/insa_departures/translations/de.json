@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Haltestelle suchen",
+        "description": "Haltestellen und Bahnhöfe der INSA-Fahrplanauskunft (Sachsen-Anhalt).",
+        "data": {
+          "query": "Name der Haltestelle"
+        }
+      },
+      "pick": {
+        "title": "Haltestelle wählen",
+        "data": {
+          "stop_id": "Haltestelle"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die INSA-Fahrplanauskunft antwortet nicht.",
+      "no_stops": "Keine Haltestelle mit diesem Namen gefunden."
+    },
+    "abort": {
+      "already_configured": "Diese Haltestelle ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfahrten",
+        "data": {
+          "lines": "Nur diese Linien (z. B. 235, 145)",
+          "direction": "Nur Richtung (Teil des Zielnamens)",
+          "max_departures": "Anzahl der Abfahrten",
+          "walk_minutes": "Fußweg zur Haltestelle",
+          "scan_seconds": "Aktualisieren alle"
+        },
+        "data_description": {
+          "lines": "Leer: alle Linien.",
+          "direction": "Leer: alle Richtungen.",
+          "walk_minutes": "Abfahrten, die früher fahren, werden ausgeblendet."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_departure": {
+        "name": "Nächste Abfahrt"
+      }
+    }
+  }
+}
