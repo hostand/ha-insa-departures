@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Find a stop",
+        "description": "Stops and stations of the INSA journey planner (Saxony-Anhalt).",
+        "data": {
+          "query": "Stop name"
+        }
+      },
+      "pick": {
+        "title": "Choose the stop",
+        "data": {
+          "stop_id": "Stop"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The INSA journey planner did not answer.",
+      "no_stops": "No stop found with this name."
+    },
+    "abort": {
+      "already_configured": "This stop is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Departures",
+        "data": {
+          "lines": "Only these lines (e.g. 235, 145)",
+          "direction": "Only towards (part of the destination name)",
+          "max_departures": "Departures to keep",
+          "walk_minutes": "Walking time to the stop",
+          "scan_seconds": "Refresh every"
+        },
+        "data_description": {
+          "lines": "Empty: every line.",
+          "direction": "Empty: every direction.",
+          "walk_minutes": "Departures sooner than this are left out."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_departure": {
+        "name": "Next departure"
+      }
+    }
+  }
+}

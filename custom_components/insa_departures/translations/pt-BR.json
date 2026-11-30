@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Buscar parada",
+        "description": "Paradas e estações da INSA (Sachsen-Anhalt).",
+        "data": {
+          "query": "Nome da parada"
+        }
+      },
+      "pick": {
+        "title": "Escolha a parada",
+        "data": {
+          "stop_id": "Parada"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "A INSA não respondeu.",
+      "no_stops": "Nenhuma parada encontrada com esse nome."
+    },
+    "abort": {
+      "already_configured": "Esta parada já está configurada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Partidas",
+        "data": {
+          "lines": "Só estas linhas (ex.: 235, 145)",
+          "direction": "Só sentido (parte do nome do destino)",
+          "max_departures": "Partidas a guardar",
+          "walk_minutes": "Tempo de caminhada até a parada",
+          "scan_seconds": "Atualizar a cada"
+        },
+        "data_description": {
+          "lines": "Vazio: todas as linhas.",
+          "direction": "Vazio: todos os sentidos.",
+          "walk_minutes": "Partidas antes disso ficam de fora."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_departure": {
+        "name": "Próxima partida"
+      }
+    }
+  }
+}
