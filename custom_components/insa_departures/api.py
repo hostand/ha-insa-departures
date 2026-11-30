@@ -134,7 +134,7 @@ class InsaApi:
                     name=prod.get("name") or "",
                     # first word of the line name: "Bus", "ICE", "RE", "S1", "Str" (tram); catOut has odd codes like "BUN"
                     product=(prod.get("name") or "").split(" ")[0] or (ctx.get("catOut") or "").strip(),
-                    direction=jny.get("dirTxt") or "",
+                    direction=" ".join((jny.get("dirTxt") or "").split()),   # the API pads some names ("Halle  Hbf")
                     platform=platform,
                     cancelled=bool(stop.get("dCncl") or jny.get("isCncl")),
                     from_stop=from_stop,
