@@ -1,7 +1,12 @@
 {
   "domain": "insa_departures",
   "name": "INSA Departures",
-  "codeowners": ["@hostand"],
+  "categories": [
+    "vehicles_transport.public_transport"
+  ],
+  "codeowners": [
+    "@hostand"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/hostand/ha-insa-departures",
   "integration_type": "service",
