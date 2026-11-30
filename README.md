@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
-  <img src="https://img.shields.io/badge/Home%20Assistant-2024.8%2B-blue.svg" alt="Home Assistant 2024.8+">
+  <img src="https://img.shields.io/badge/Home%20Assistant-2024.12%2B-blue.svg" alt="Home Assistant 2024.12+">
   <img src="https://img.shields.io/badge/version-0.1.0-db007a.svg" alt="Version 0.1.0">
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20DE%20%7C%20PT--BR-4a5155.svg" alt="Languages">
 </p>
