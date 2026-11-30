@@ -76,17 +76,21 @@ Open the integration and press **Configure** to fine-tune a stop:
 `sensor.<stop>_next_departure` has the device class **timestamp**: its state is the time the next departure that is not cancelled
 leaves, real-time when known. Home Assistant shows it as "in 7 minutes" in the UI.
 
+Its icon follows the next departure: 🚆 `mdi:train` for trains (ICE, IC, RE, RB, S-Bahn), 🚌 `mdi:bus` for buses (also on-demand
+*Rufbus*), 🚋 `mdi:tram` for trams, and `mdi:bus-stop` when nothing leaves in the next 12 hours.
+
 | Attribute | Example | Meaning |
 | --- | --- | --- |
 | `stop` | `Gatersleben, Institut` | The stop of this sensor |
 | `line` | `235` | Line of the next departure |
 | `name` | `Bus 235` | Line as INSA writes it |
+| `mode` | `bus` | `train`, `bus`, `tram` or `other` |
 | `direction` | `Quedlinburg` | Destination |
 | `platform` | `1` | Platform / bay (*Steig*, *Gleis*) |
 | `delay` | `3` | Minutes late (`null` when there is no real-time data) |
 | `scheduled` | `2026-12-01T06:28:00+01:00` | Timetable time |
 | `from_stop` | `Gatersleben, Bahnhof (Bus)` | Set when the departure leaves from a nearby stop instead |
-| `departures` | list | The next departures, each with `scheduled`, `expected`, `delay`, `line`, `name`, `product`, `direction`, `platform`, `cancelled`, `from_stop` |
+| `departures` | list | The next departures, each with `scheduled`, `expected`, `delay`, `line`, `name`, `product`, `mode`, `direction`, `platform`, `cancelled`, `from_stop` |
 
 ## Examples
 

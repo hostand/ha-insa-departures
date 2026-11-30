@@ -25,7 +25,6 @@ class NextDepartureSensor(CoordinatorEntity[InsaCoordinator], SensorEntity):
     _attr_has_entity_name = True
     _attr_translation_key = "next_departure"
     _attr_device_class = SensorDeviceClass.TIMESTAMP
-    _attr_icon = "mdi:bus-clock"
 
     def __init__(self, coordinator: InsaCoordinator) -> None:
         super().__init__(coordinator)
@@ -40,6 +39,14 @@ class NextDepartureSensor(CoordinatorEntity[InsaCoordinator], SensorEntity):
             entry_type=DeviceEntryType.SERVICE,
             configuration_url="https://www.insa.de/fahrplanauskunft/insa-fahrplanauskunft",
         )
+
+    # icon follows the next departure: train (also S-Bahn), bus, tram; a bus stop when nothing leaves in the next 12 h
+    _ICONS = {"train": "mdi:train", "bus": "mdi:bus", "tram": "mdi:tram", "other": "mdi:transit-connection-variant"}
+
+    @property
+    def icon(self) -> str:
+        nxt = self._next()
+        return self._ICONS.get(nxt.mode, "mdi:transit-connection-variant") if nxt else "mdi:bus-stop"
 
     def _next(self):
         return next((d for d in self.coordinator.data or [] if not d.cancelled), None)
@@ -56,6 +63,7 @@ class NextDepartureSensor(CoordinatorEntity[InsaCoordinator], SensorEntity):
             "stop": self.coordinator.entry.data[CONF_STOP_NAME],
             "line": nxt.line if nxt else None,
             "name": nxt.name if nxt else None,
+            "mode": nxt.mode if nxt else None,
             "direction": nxt.direction if nxt else None,
             "platform": nxt.platform if nxt else None,
             "delay": nxt.delay if nxt else None,

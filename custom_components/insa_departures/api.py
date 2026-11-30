@@ -23,6 +23,15 @@ class Stop:
     name: str
 
 
+# HAFAS product classes of INSA -> mode: 1 ICE, 2 IC/EC, 8 RE/RB, 256 tourist train, 16 S-Bahn, 32 tram, 64/128 bus
+_MODES = {1: "train", 2: "train", 8: "train", 256: "train", 16: "train", 32: "tram", 64: "bus", 128: "bus"}
+
+
+def mode_of(cls: int | None) -> str:
+    """train / tram / bus (other for anything unknown, e.g. a ferry)."""
+    return _MODES.get(cls or 0, "other")
+
+
 @dataclass
 class Departure:
     """One departure from the stop."""
@@ -32,7 +41,8 @@ class Departure:
     delay: int | None           # minutes, None without real-time data
     line: str                   # "235"
     name: str                   # "Bus 235"
-    product: str                # "Bus", "Tram", "RE", ...
+    product: str                # "Bus", "Str", "RE4", "ICE", ...
+    mode: str                   # train / tram / bus / other
     direction: str
     platform: str | None
     cancelled: bool
@@ -134,6 +144,7 @@ class InsaApi:
                     name=prod.get("name") or "",
                     # first word of the line name: "Bus", "ICE", "RE", "S1", "Str" (tram); catOut has odd codes like "BUN"
                     product=(prod.get("name") or "").split(" ")[0] or (ctx.get("catOut") or "").strip(),
+                    mode=mode_of(prod.get("cls")),
                     direction=" ".join((jny.get("dirTxt") or "").split()),   # the API pads some names ("Halle  Hbf")
                     platform=platform,
                     cancelled=bool(stop.get("dCncl") or jny.get("isCncl")),
