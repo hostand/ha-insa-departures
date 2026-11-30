@@ -10,8 +10,9 @@
 
 <p align="center">
   <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <a href="https://github.com/hostand/ha-insa-departures/actions/workflows/validate.yml"><img src="https://github.com/hostand/ha-insa-departures/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://github.com/hostand/ha-insa-departures/releases"><img src="https://img.shields.io/github/v/release/hostand/ha-insa-departures?color=db007a" alt="Release"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2024.12%2B-blue.svg" alt="Home Assistant 2024.12+">
-  <img src="https://img.shields.io/badge/version-0.1.0-db007a.svg" alt="Version 0.1.0">
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20DE%20%7C%20PT--BR-4a5155.svg" alt="Languages">
 </p>
 
@@ -40,9 +41,13 @@ your bus is on time.
 
 ### HACS (recommended)
 
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hostand&repository=ha-insa-departures&category=integration)
+
+Or by hand:
+
 1. In HACS, open the menu (⋮) → **Custom repositories**.
-2. Add the URL of this repository, category **Integration**.
-3. Search for **INSA Departures**, install it, and restart Home Assistant.
+2. Add `https://github.com/hostand/ha-insa-departures` with the type **Integration**.
+3. Search for **INSA Departures**, download it, and restart Home Assistant.
 
 ### Manual
 
@@ -52,7 +57,10 @@ your bus is on time.
 
 ## Setup
 
-1. Go to **Settings → Devices & services → Add integration** and choose **INSA Departures**.
+1. Go to **Settings → Devices & services → Add integration** and choose **INSA Departures**, or use this button:
+
+   [![Open your Home Assistant instance and start setting up INSA Departures.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=insa_departures)
+
 2. Type the name of the stop, for example `Gatersleben Institut` or `Magdeburg Hbf`.
 3. Pick the right stop from the list of matches.
 
@@ -149,9 +157,13 @@ late at night. Nothing is scraped from web pages, and no account or API key is n
 - Real-time data depends on the operator. Many regional buses only publish the timetable, in which case `delay` stays `null`.
 - Stop and destination names come from INSA and are always in German.
 - This is an unofficial project, not affiliated with or endorsed by NASA GmbH, INSA or the MDV. The INSA name and logo belong to
-  their owners. INSA can change its interface at any time; if the sensor stops updating, please open an issue.
+  their owners. INSA can change its interface at any time; if the sensor stops updating, please [open an issue](https://github.com/hostand/ha-insa-departures/issues).
 
 ## Credits
 
 Timetable and real-time data: [INSA – Fahrplanauskunft Sachsen-Anhalt](https://www.insa.de/fahrplanauskunft/insa-fahrplanauskunft),
 NASA GmbH.
+
+## License
+
+[MIT](https://github.com/hostand/ha-insa-departures/blob/main/LICENSE)

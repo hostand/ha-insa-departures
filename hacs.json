@@ -2,5 +2,6 @@
   "name": "INSA Departures",
   "content_in_root": false,
   "render_readme": true,
+  "country": "DE",
   "homeassistant": "2024.12.0"
 }
