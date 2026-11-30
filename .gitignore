@@ -1,2 +1,17 @@
+# Local agent memory (AGENTS.md / CLAUDE.md): notes about the maintainer's own setup, never published
+AGENTS.md
+CLAUDE.md
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
